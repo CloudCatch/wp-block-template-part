@@ -1,15 +1,18 @@
-name: Deploy
+name: Release
 
+# Merging to master never releases by itself. Run this workflow from the
+# Actions tab when you are ready to ship everything merged since the last
+# release.
 on:
-  push:
-    branches:
-      - master
-  # Allows running the release from the Actions tab on the latest master.
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview the next version and release notes without publishing
+        type: boolean
+        default: false
 
-# Never run two releases at once, and never cancel one mid-release.
 concurrency:
-  group: deploy
+  group: release
   cancel-in-progress: false
 
 permissions:
@@ -19,6 +22,7 @@ permissions:
 
 jobs:
   release:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -43,15 +47,20 @@ jobs:
           npm run build
           npm run i18n
 
-      # Bumps the version in the plugin header and readme.txt, updates
-      # changelog.txt and creates the GitHub release.
+      # Creates the GitHub release and replaces the 0.0.0-development
+      # placeholder in the plugin header and readme.txt.
       - name: Semantic release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            npx semantic-release --dry-run
+          else
+            npx semantic-release
+          fi
 
-      # semantic-release replaces the 0.0.0-development placeholder only when
-      # it publishes a new release.
+      # The placeholder is only replaced when a release is actually published.
       - name: Get released version
         id: version
         run: |

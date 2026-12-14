@@ -30,12 +30,16 @@ In the editor the template part is rendered on the server as a live preview. Lin
 The block lists PHP files from your active theme (and its parent theme, if you use a child theme) that match either of these:
 
 * Files inside a **template-parts** folder, for example `template-parts/card.php`
-* Any PHP file with a `Template Part:` header comment, which also gives it a friendly name in the dropdown:
+* Any PHP file with a `Template Part:` header comment, which also gives it a friendly name in the dropdown
 
-`<?php
+Example of a template part header:
+
+```
+<?php
 /**
  * Template Part: Post Card
- */`
+ */
+```
 
 = Default template part =
 
@@ -57,9 +61,11 @@ Filters you can use in your theme or plugin:
 
 Example: use one template part for every Template Part block that has no selection.
 
-`add_filter( 'wp_block_template_part_default', function () {
+```
+add_filter( 'wp_block_template_part_default', function () {
 	return 'template-parts/card';
-} );`
+} );
+```
 
 The plugin also adds a `template_part` field to the REST API responses of public post types, containing the rendered template part for that post.
 
@@ -102,4 +108,4 @@ This is intentional. The editor preview is non-interactive so that clicking insi
 
 == Changelog ==
 
-See the [changelog on GitHub](https://github.com/CloudCatch/wp-block-template-part/blob/master/changelog.txt).
+See the [release notes on GitHub](https://github.com/CloudCatch/wp-block-template-part/releases).

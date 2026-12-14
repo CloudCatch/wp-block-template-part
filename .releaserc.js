@@ -4,19 +4,8 @@ module.exports = {
   plugins: [
     "@semantic-release/commit-analyzer",
     "@semantic-release/release-notes-generator",
-    [
-      "@semantic-release/changelog",
-      {
-        "changelogFile": "changelog.txt"
-      }
-    ],
-    [
-      "@semantic-release/git",
-      {
-        "assets": ["changelog.txt"]
-      }
-    ],
-    ["@semantic-release/npm", { npmPublish: false }],
+    // Release notes live on the GitHub release. Nothing is committed back to
+    // master, so branch protection can stay strict.
     "@semantic-release/github",
     [
       "semantic-release-plugin-update-version-in-files",

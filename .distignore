@@ -1,11 +1,5 @@
 # Directories
-/.wordpress-org
-/.git
-/.github
-/.husky
-/.babelrc
-/.eslintignore
-/.vscode
+.*
 /node_modules
 /dist
 /src
@@ -13,22 +7,6 @@
 /wp-block-template-part
 
 # Files
-.babelrc
-.commitlintrc.js
-.distignore
-.env
-.eslintignore
-.eslintrc
-.eslintrc.json
-.gitattributes
-.gitignore
-.prettierignore
-.releaserc.js
-.stylelintignore
-.stylelintrc.json
-.travis.yml
-.env
-.DS_Store
 CHANGELOG.md
 CODE_OF_CONDUCT.md
 CONTRIBUTING.md
@@ -43,5 +21,3 @@ postcss.config.js
 webpack.config.js
 webpack.gutenberg.config.js
 webpack.mix.js
-.prettierrc.js
-.gitkeep
