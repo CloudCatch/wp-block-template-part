@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - master
+  # Allows running the release from the Actions tab on the latest master.
+  workflow_dispatch:
 
 # Never run two releases at once, and never cancel one mid-release.
 concurrency:
