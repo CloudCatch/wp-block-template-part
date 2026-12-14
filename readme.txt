@@ -34,12 +34,10 @@ The block lists PHP files from your active theme (and its parent theme, if you u
 
 Example of a template part header:
 
-```
-<?php
-/**
- * Template Part: Post Card
- */
-```
+    <?php
+    /**
+     * Template Part: Post Card
+     */
 
 = Default template part =
 
@@ -61,11 +59,9 @@ Filters you can use in your theme or plugin:
 
 Example: use one template part for every Template Part block that has no selection.
 
-```
-add_filter( 'wp_block_template_part_default', function () {
-	return 'template-parts/card';
-} );
-```
+    add_filter( 'wp_block_template_part_default', function () {
+    	return 'template-parts/card';
+    } );
 
 The plugin also adds a `template_part` field to the REST API responses of public post types, containing the rendered template part for that post.
 
