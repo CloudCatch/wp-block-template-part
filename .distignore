@@ -6,14 +6,10 @@
 /.babelrc
 /.eslintignore
 /.vscode
-/phpcs.xml
 /node_modules
-/tests
-/build
-/resources
-/coverage
+/dist
+/src
 /bin
-/phpunit.xml
 /wp-block-template-part
 
 # Files
@@ -31,7 +27,6 @@
 .stylelintignore
 .stylelintrc.json
 .travis.yml
-.phpcs.xml.dist
 .env
 .DS_Store
 CHANGELOG.md
@@ -41,13 +36,9 @@ CREDITS.md
 LICENSE.md
 LICENSE
 README.md
-composer.json
-composer.lock
 mix-manifest.json
 package-lock.json
 package.json
-phpcs.xml
-phpunit.xml
 postcss.config.js
 webpack.config.js
 webpack.gutenberg.config.js

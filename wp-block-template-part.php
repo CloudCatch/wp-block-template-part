@@ -7,8 +7,9 @@
  * Author URI:      https://cloudcatch.io
  * Text Domain:     wp-block-template-part
  * Domain Path:     /languages/
- * Contributors:    cloudcatch, cloudcatch, dkjensen
- * Requires PHP:    7.0.0
+ * Contributors:    cloudcatch, dkjensen
+ * Requires at least: 6.6
+ * Requires PHP:    7.4
  *
  * @package CloudCatch\WpBlockTemplatePart
  */
@@ -16,8 +17,6 @@
 namespace CloudCatch\WpBlockTemplatePart;
 
 define( 'WP_BLOCK_TEMPLATE_PART_DIR', \plugin_dir_path( __FILE__ ) );
-define( 'WP_BLOCK_TEMPLATE_PART_URL', \plugin_dir_url( __FILE__ ) );
-define( 'WP_BLOCK_TEMPLATE_PART_VER', '0.0.0-development' );
 
 require_once WP_BLOCK_TEMPLATE_PART_DIR . '/lib/functions/block.php';
 require_once WP_BLOCK_TEMPLATE_PART_DIR . '/lib/functions/rest-api.php';

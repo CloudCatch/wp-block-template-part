@@ -1,11 +1,12 @@
 {
-	"apiVersion": 2,
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
 	"name": "wpbtp/template-part",
 	"title": "Template Part",
 	"category": "design",
 	"parent": [ "core/post-template" ],
 	"description": "Render a template part from the current theme.",
-	"textdomain": "default",
+	"textdomain": "wp-block-template-part",
 	"usesContext": [ "postId", "postType", "queryId" ],
 	"attributes": {
 		"postId": {
@@ -20,5 +21,5 @@
 		"html": false,
 		"align": true
 	},
-	"editorScript": "wp-block-template-part"
+	"editorScript": "file:./index.js"
 }

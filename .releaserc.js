@@ -1,7 +1,8 @@
 module.exports = {
   tagFormat: "${version}",
-  branch: "master",
+  branches: ["master"],
   plugins: [
+    "@semantic-release/commit-analyzer",
     "@semantic-release/release-notes-generator",
     [
       "@semantic-release/changelog",

@@ -5,41 +5,74 @@ on:
     branches:
       - master
 
+# Never run two releases at once, and never cancel one mid-release.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
 jobs:
-  build:
+  release:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
+        with:
+          # semantic-release needs the full history and tags.
+          fetch-depth: 0
 
-      - name: Run composer install
-        run: |
-          composer clear-cache
-          composer install --no-dev --prefer-dist
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
 
-      - name: Install npm packages
-        run: |
-          npm ci
+      - run: npm ci
+
+      - name: Lint JS
+        run: npm run lint:scripts
 
       - name: Build
         run: |
-          npm install
           npm run build
           npm run i18n
 
+      # Bumps the version in the plugin header and readme.txt, updates
+      # changelog.txt and creates the GitHub release.
       - name: Semantic release
-        id: semantic
-        uses: codfish/semantic-release-action@master
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx semantic-release
+
+      # semantic-release replaces the 0.0.0-development placeholder only when
+      # it publishes a new release.
+      - name: Get released version
+        id: version
+        run: |
+          VERSION=$(sed -n 's/^ \* Version: *//p' wp-block-template-part.php)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [ "$VERSION" != "0.0.0-development" ]; then
+            echo "released=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: WordPress Plugin Deploy
-        if: steps.semantic.outputs.new-release-published == 'true'
-        uses: 10up/action-wordpress-plugin-deploy@1.5.0
+        id: deploy
+        if: steps.version.outputs.released == 'true'
+        uses: 10up/action-wordpress-plugin-deploy@2.3.0
         with:
           generate-zip: true
         env:
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SLUG: template-part-block
-          VERSION: ${{ steps.semantic.outputs.release-version }}
+          VERSION: ${{ steps.version.outputs.version }}
+
+      - name: Attach zip to GitHub release
+        if: steps.version.outputs.released == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ steps.version.outputs.version }}" "${{ steps.deploy.outputs.zip-path }}" --clobber

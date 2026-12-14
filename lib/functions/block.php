@@ -17,16 +17,17 @@ namespace CloudCatch\WpBlockTemplatePart\Functions;
  * @return void
  */
 function register_block() {
-	\wp_register_script(
-		'wp-block-template-part',
-		WP_BLOCK_TEMPLATE_PART_URL . 'assets/js/block.js',
-		array( 'wp-blocks', 'wp-i18n', 'wp-element' ),
-		WP_BLOCK_TEMPLATE_PART_VER,
-		true
+	\register_block_type_from_metadata(
+		WP_BLOCK_TEMPLATE_PART_DIR . 'build',
+		array(
+			'render_callback' => __NAMESPACE__ . '\render_block_template_part',
+		)
 	);
 
+	$handle = \generate_block_asset_handle( 'wpbtp/template-part', 'editorScript' );
+
 	\wp_localize_script(
-		'wp-block-template-part',
+		$handle,
 		'wpbtp',
 		array(
 			'templateParts'       => get_template_parts(),
@@ -34,13 +35,7 @@ function register_block() {
 		)
 	);
 
-	\register_block_type_from_metadata(
-		WP_BLOCK_TEMPLATE_PART_DIR . '/lib/config',
-		array(
-			'render_callback'   => __NAMESPACE__ . '\render_block_template_part',
-			'skip_inner_blocks' => true,
-		)
-	);
+	\wp_set_script_translations( $handle, 'wp-block-template-part' );
 }
 \add_action( 'init', __NAMESPACE__ . '\register_block' );
 
@@ -50,7 +45,8 @@ function register_block() {
  * @return array
  */
 function get_template_parts() {
-	$files = (array) wp_get_theme()->get_files( 'php', 2, true );
+	$template_parts = array();
+	$files          = (array) wp_get_theme()->get_files( 'php', 2, true );
 
 	foreach ( $files as $file => $full_path ) {
 		$file = str_replace( '.php', '', $file );

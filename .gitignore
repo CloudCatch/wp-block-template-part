@@ -37,10 +37,7 @@ Thumbs.db
 
 # Composer #
 ##########
-vendor/
-vendors/composer/
 !assets/js/vendor/
-wpcs/
 
 # Bower #
 ##########
@@ -60,14 +57,12 @@ node_modules
 ##########
 /README.html
 /build/
-/coverage/
-/assets/
+/dist/
 /languages/
 mix-manifest.json
 
 # PhpStrom Project Files #
 .idea/
-library/vendors/composer
 assets/img/.DS_Store
 assets/sass/HTML
 assets/sass/Rails
