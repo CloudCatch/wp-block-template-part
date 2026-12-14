@@ -76,9 +76,9 @@ The source code is on [GitHub](https://github.com/CloudCatch/wp-block-template-p
 
 == Screenshots ==
 
-1. The Template Part block inside a Query Loop's Post Template, with the template part chosen in the settings sidebar.
-2. The selectable template parts listed in the block settings.
-3. The template part rendered on the front end for each post in the loop.
+1. The Template Part block inside the editor, with a live preview of the template part.
+2. The template part rendered on the front end for each post in the loop.
+3. Choose which theme template part to render in the block settings sidebar.
 
 == Frequently Asked Questions ==
 
