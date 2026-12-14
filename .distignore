@@ -43,3 +43,5 @@ postcss.config.js
 webpack.config.js
 webpack.gutenberg.config.js
 webpack.mix.js
+.prettierrc.js
+.gitkeep
